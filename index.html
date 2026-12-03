@@ -2,9 +2,10 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Тестовый сайт для Яндекс Метрики</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой тестовый проект с Метрикой</title>
 
-    <!-- Yandex.Metrika counter -->
+    <!-- ===== Yandex.Metrika counter ===== -->
     <script type="text/javascript" >
        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
        m[i].l=1*new Date();
@@ -20,43 +21,242 @@
        });
     </script>
     <noscript><div><img src="https://mc.yandex.ru/watch/114858148" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-    <!-- /Yandex.Metrika counter -->
+    <!-- ===== /Yandex.Metrika counter ===== -->
 
     <style>
+        /* Общие стили */
+        :root {
+            --primary-color: #007bff;
+            --primary-hover: #0056b3;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            max-width: 700px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Шапка */
+        header {
+            background-color: var(--card-bg);
+            padding: 20px 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 24px;
+            color: var(--primary-color);
+        }
+
+        /* Основной контент */
+        .container {
+            max-width: 900px;
             margin: 40px auto;
             padding: 0 20px;
         }
 
-        button {
-            padding: 10px 20px;
-            margin: 5px;
-            cursor: pointer;
+        .hero {
+            text-align: center;
+            margin-bottom: 50px;
         }
 
-        h1 {
-            color: #333;
+        .hero h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Сетка карточек */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+            text-decoration: none;
+            color: white;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Секция "О проекте" */
+        .about-section {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            margin-top: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: none; /* Скрыто по умолчанию */
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #888;
+            font-size: 14px;
         }
     </style>
 </head>
 <body>
-    <h1>Тестовый сайт</h1>
-    <p>Эта страница подключена к Яндекс Метрике. Ниже — кнопки, которые отправляют цели в Метрику.</p>
-    
-    <button onclick="reachGoal('button_click')">Кнопка 1 (цель button_click)</button>
-    <button onclick="reachGoal('download')">Скачать (цель download)</button>
+
+    <header>
+        <h1>MetrikaProject</h1>
+        <span>Тестовый стенд</span>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h2>Добро пожаловать на тестовый сайт!</h2>
+            <p>Этот сайт создан для демонстрации работы Яндекс Метрики и получения статистики через API на языке C#.</p>
+        </div>
+
+        <div class="cards">
+            <!-- Карточка 1 -->
+            <div class="card">
+                <h3>📊 Отправить цель</h3>
+                <p style="margin-bottom: 20px; color: #666;">Нажмите кнопку, чтобы отправить событие <b>button_click</b> в Метрику.</p>
+                <button class="btn btn-primary" onclick="reachGoal('button_click')">Кликнуть сюда</button>
+            </div>
+
+            <!-- Карточка 2 -->
+            <div class="card">
+                <h3>📥 Скачать файл</h3>
+                <p style="margin-bottom: 20px; color: #666;">Скачайте тестовый файл. Это действие отправит цель <b>download</b>.</p>
+                <button class="btn btn-outline" onclick="triggerDownload()">Скачать документ</button>
+            </div>
+        </div>
+
+        <!-- Дополнительный блок (появляется по клику) -->
+        <div class="card" style="text-align: center;">
+            <h3>Узнать больше</h3>
+            <p style="margin-bottom: 20px; color: #666;">Посмотрите детали нашего проекта. Это действие увеличит глубину просмотра.</p>
+            <button class="btn btn-primary" style="background-color: #28a745;" onclick="showAbout()">Показать детали</button>
+        </div>
+
+        <!-- Скрытый блок "О проекте" -->
+        <div id="aboutSection" class="about-section">
+            <h3>О проекте</h3>
+            <p style="margin-top: 15px;">Этот проект состоит из двух частей:</p>
+            <ul style="margin-top: 10px; margin-left: 20px;">
+                <li><b>Фронтенд:</b> HTML-страница на GitHub Pages с установленным счётчиком Яндекс Метрики.</li>
+                <li><b>Бэкенд:</b> Консольное приложение на C#, которое обращается к Reporting API Метрики и выгружает статистику.</li>
+            </ul>
+            <p style="margin-top: 15px;">Все нажатия на кнопки на этой странице отправляют цели в Метрику, которые затем можно увидеть в отчётах и получить через API.</p>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2024 Тестовый проект. Все данные собираются легально через Яндекс Метрику.
+    </footer>
 
     <script>
+        // Функция отправки цели
         function reachGoal(goalName) {
             if (typeof ym === 'function') {
-                // Здесь тоже заменили XXXXXXXX на ваш ID
                 ym(114858148, 'reachGoal', goalName);
-                alert('Цель отправлена: ' + goalName);
+                alert('✅ Цель "' + goalName + '" успешно отправлена в Метрику!');
             } else {
-                alert('Ошибка: Скрипт Метрики не загружен (возможно, блокировщик рекламы).');
+                alert('❌ Ошибка: Скрипт Метрики не загружен. Отключите блокировщик рекламы.');
             }
+        }
+
+        // Функция для симуляции скачивания файла и отправки цели
+        function triggerDownload() {
+            // 1. Отправляем цель
+            reachGoal('download');
+            
+            // 2. Создаем фейковый файл для скачивания (чтобы кнопка реально работала)
+            const element = document.createElement('a');
+            element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent('Спасибо за скачивание тестового файла!'));
+            element.setAttribute('download', 'test_file.txt');
+            element.style.display = 'none';
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+        }
+
+        // Функция показа скрытого блока
+        function showAbout() {
+            const section = document.getElementById('aboutSection');
+            section.style.display = 'block';
+            // Прокрутка к блоку
+            section.scrollIntoView({ behavior: 'smooth' });
         }
     </script>
 </body>
