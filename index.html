@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <title>Тестовый сайт для Яндекс Метрики</title>
-    <script type="text/javascript">
+
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript" >
        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
        m[i].l=1*new Date();
        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
@@ -18,6 +20,8 @@
        });
     </script>
     <noscript><div><img src="https://mc.yandex.ru/watch/114858148" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika counter -->
+
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -40,13 +44,18 @@
 <body>
     <h1>Тестовый сайт</h1>
     <p>Эта страница подключена к Яндекс Метрике. Ниже — кнопки, которые отправляют цели в Метрику.</p>
+    
     <button onclick="reachGoal('button_click')">Кнопка 1 (цель button_click)</button>
     <button onclick="reachGoal('download')">Скачать (цель download)</button>
+
     <script>
         function reachGoal(goalName) {
             if (typeof ym === 'function') {
-                ym(XXXXXXXX, 'reachGoal', goalName);
+                // Здесь тоже заменили XXXXXXXX на ваш ID
+                ym(114858148, 'reachGoal', goalName);
                 alert('Цель отправлена: ' + goalName);
+            } else {
+                alert('Ошибка: Скрипт Метрики не загружен (возможно, блокировщик рекламы).');
             }
         }
     </script>
